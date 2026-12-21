@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /cotizador.html
+Disallow: /cotizadorT.html
+Disallow: /p.html
+Disallow: /index_sinpanel.html
+
+Sitemap: https://calculadora.ecoenergyarg.com/sitemap.xml
