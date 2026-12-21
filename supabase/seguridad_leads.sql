@@ -19,7 +19,9 @@
 
 alter table public.leads enable row level security;
 
--- Sacar cualquier política abierta anterior (si tenías alguna con otro nombre, borrala a mano)
+-- Sacar las políticas abiertas anteriores
+drop policy if exists "insert publico" on public.leads;
+drop policy if exists "lectura publica anon" on public.leads;
 drop policy if exists "leads_lectura_admin" on public.leads;
 
 -- Solo usuarios logueados pueden leer
