@@ -816,6 +816,27 @@ document.addEventListener('click', e => {
   }
 
   /* ── ADMIN PANEL ── */
+  /* ── SISTEMAS LLAVE EN MANO ── */
+  .paq-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+  .paq { background:var(--card); border:1px solid var(--border-subtle); border-radius:var(--radius); padding:18px;
+    display:flex; flex-direction:column; gap:8px; }
+  .paq.destacado { border-color:var(--border); }
+  .paq-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .paq-num { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-weight:600; }
+  .paq-pot { font-family:'Space Mono',monospace; font-size:12px; color:var(--orange-light); }
+  .paq-nombre { font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:800; line-height:1.1; }
+  .paq-precio { font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; color:var(--orange); }
+  .paq-desc { font-size:13px; color:var(--text-muted); }
+  .paq-items { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
+  .paq-items li { font-size:11px; background:var(--surface); border:1px solid var(--border-subtle); border-radius:20px; padding:3px 10px; }
+  .paq-extra { font-size:12px; color:var(--orange-light); }
+  .paq-cuotas { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:4px; }
+  .paq-cuotas div { background:var(--surface); border-radius:var(--radius-sm); padding:6px; text-align:center; font-size:10px; color:var(--text-muted); }
+  .paq-cuotas strong { display:block; font-family:'Space Mono',monospace; font-size:13px; color:var(--text); }
+  .paq-btn { margin-top:auto; text-align:center; background:var(--orange); color:#0C0C0C; text-decoration:none; font-weight:700;
+    padding:10px 14px; border-radius:999px; font-size:14px; }
+  .paq-nota { font-size:11px; color:var(--text-dim); margin-top:10px; font-style:italic; }
+
   .cta-wsp { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
     margin-top:16px; padding:20px; border:1px solid var(--border); border-radius:var(--radius); background:var(--green-dim); }
   .cta-wsp-title { font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:800; color:var(--text); }
@@ -1277,6 +1298,17 @@ document.addEventListener('click', e => {
 
   </div>
 
+  <!-- SISTEMAS LLAVE EN MANO (presupuestos de Ecoenergy, dic 2026) -->
+  <div class="section" id="sistemas">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">Sistemas llave en mano</div>
+    </div>
+    <p class="paq-desc" style="margin-bottom:14px;">Con cualquiera de estos equipos podés descontar hasta un 50% de tu factura y tener backup ante cortes de hasta 8 horas. Incluyen equipos, materiales, instalación, capacitación de uso y posventa.</p>
+    <div class="paq-grid" id="paqGrid"></div>
+    <p class="paq-nota">Cuotas fijas en pesos con tarjeta de crédito vía Getnet (todos los bancos): el monto en USD es de referencia y la cuota en pesos se fija con el tipo de cambio del día de la compra. Valores sujetos a cambio.</p>
+  </div>
+
 </main>
 
 <footer class="footer">
@@ -1428,6 +1460,49 @@ function calcSavings() {
     escalacion
   };
 }
+
+// ── SISTEMAS LLAVE EN MANO ──
+// Precios en USD de los presupuestos de Ecoenergy (dic 2026). Editá esta lista para actualizarlos.
+const PAQUETES = [
+  { num: 'Opción 1', potencia: 'Backup', nombre: 'Backup básico', precio: 1280,
+    desc: 'Respaldo para cortes de luz: cubre heladera e iluminación básica, con generación continua durante el día.',
+    items: ['Heladera + iluminación', '≈ 4 h de autonomía nocturna'] },
+  { num: 'Opción 2', potencia: '4,5 kW', nombre: 'Hogar chico / consumo moderado', precio: 3540,
+    desc: 'Para casa pequeña o mediana: hasta 4.500 W en simultáneo, como 1 aire acondicionado u horno eléctrico + heladera e iluminación.',
+    items: ['4 paneles de 450 W', '2 baterías de gel', 'Inverter + módulo WiFi', 'Backup en cortes nocturnos'],
+    extra: 'Upgrade a litio: + USD 400 (total USD 3.940)', cuotas: [691, 394, 251] },
+  { num: 'Opción 3', potencia: '6,2 kW', nombre: 'Hogar familiar completo', precio: 5980, destacado: true,
+    desc: 'Consumo integral de una casa o negocio, con 2 o 3 aires acondicionados en simultáneo sin depender de la red.',
+    items: ['8 paneles de 450 W', 'Batería de litio 5,1 kWh', 'Módulo WiFi'], cuotas: [1168, 666, 424] },
+  { num: 'Opción 4', potencia: '10 kW', nombre: 'Negocio o familia grande', precio: 6440,
+    desc: 'Consumo integral con 2 o 3 aires acondicionados, heladeras y freezers funcionando a la vez, sin depender de la red.',
+    items: ['8 paneles de 450 W', 'Batería de litio 5,1 kWh', 'Inverter 10 kW + WiFi'], cuotas: [1257, 718, 456] },
+  { num: 'Opción 5', potencia: '10 kW · 7,2 kWp', nombre: 'Sistema híbrido Deye 10 kW trifásico', precio: 9280,
+    desc: 'Sistema completo con inversor híbrido trifásico Deye de 10 kW, 16 paneles N-Type TOPCon y respaldo en litio.',
+    items: ['Inversor híbrido Deye 10 kW trifásico (2 MPPT)', '16 paneles Trina Solar 450 W (7,2 kWp)', 'Batería de litio Taiyo 5,12 kWh', 'Estructura y protecciones'] },
+];
+
+function renderPaquetes() {
+  const grid = document.getElementById('paqGrid');
+  if (!grid) return;
+  const usd = n => 'USD ' + n.toLocaleString('es-AR');
+  grid.innerHTML = PAQUETES.map(p => {
+    const msg = `Hola Ecoenergy! Quiero consultar por el sistema "${p.nombre}" (${usd(p.precio)}).`;
+    const cuotas = p.cuotas ? `<div class="paq-cuotas">${[6, 12, 24].map((n, i) =>
+      `<div>${n} cuotas<strong>${usd(p.cuotas[i])}</strong></div>`).join('')}</div>` : '';
+    return `<article class="paq${p.destacado ? ' destacado' : ''}">
+      <div class="paq-top"><span class="paq-num">${p.num}</span><span class="paq-pot">${p.potencia}</span></div>
+      <div class="paq-nombre">${p.nombre}</div>
+      <div class="paq-precio">${usd(p.precio)}</div>
+      <div class="paq-desc">${p.desc}</div>
+      <ul class="paq-items">${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      ${p.extra ? `<div class="paq-extra">⚡ ${p.extra}</div>` : ''}
+      ${cuotas}
+      <a class="paq-btn" href="https://wa.me/543415858527?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ubicacion="paquete">Consultar este sistema</a>
+    </article>`;
+  }).join('');
+}
+renderPaquetes();
 
 // Arma el mensaje de WhatsApp con el resultado del cálculo
 function actualizarCtaWsp(r, batLabel) {
