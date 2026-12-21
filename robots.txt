@@ -5,5 +5,4 @@ Disallow: /cotizadorT.html
 Disallow: /p.html
 Disallow: /index_sinpanel.html
 
-# Cuando el cotizador tenga su subdominio, cambiar por https://calculadora.ecoenergyarg.com/sitemap.xml
-Sitemap: https://martincanavesalt.github.io/calculosolar/sitemap.xml
+Sitemap: https://calculadora.ecoenergyarg.com/sitemap.xml

@@ -11,9 +11,10 @@ Completá el bloque `TRACKING` al principio de `index.html` con el ID de Google 
 Se mide: el lead (nombre y celular) y los clics en WhatsApp o teléfono.
 
 ## Dominio
-Para servirla en `calculadora.ecoenergyarg.com`:
-1. En el DNS del dominio: registro CNAME `calculadora` → `martincanavesalt.github.io`.
-2. GitHub > Settings > Pages > Custom domain: `calculadora.ecoenergyarg.com` y *Enforce HTTPS*.
-3. Cambiar la dirección en `index.html` (canonical y og:url), `robots.txt` y `sitemap.xml`.
+Se sirve en `calculadora.ecoenergyarg.com` (archivo `CNAME`). Antes del merge:
+1. En el DNS de ecoenergyarg.com: registro CNAME `calculadora` → `martincanavesalt.github.io`.
+2. Después del merge, en GitHub > Settings > Pages, tildar *Enforce HTTPS* cuando esté disponible.
+
+Si se mergea sin el registro DNS, la calculadora deja de abrir hasta que se cargue.
 
 `cotizador.html`, `cotizadorT.html`, `p.html` e `index_sinpanel.html` son internos y tienen `noindex`, pero siguen siendo públicos mientras estén en este repo.
